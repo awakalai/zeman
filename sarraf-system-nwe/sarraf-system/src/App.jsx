@@ -3811,10 +3811,10 @@ const bioLogin = async () => {
 
 function Login() {
   const loginCopy = {
-    ku: { phone: "ژمارەی مۆبایل", required: "ژمارەی مۆبایل و وشەی نهێنی پێویستە" },
-    en: { phone: "Phone number", required: "Phone number and password are required" },
-    ar: { phone: "رقم الهاتف", required: "رقم الهاتف وكلمة المرور مطلوبان" },
-  }[_lang] || { phone: "ژمارەی مۆبایل", required: "ژمارەی مۆبایل و وشەی نهێنی پێویستە" };
+    ku: { phone: "ئیمەیڵ یان ژمارەی مۆبایل", required: "ئیمەیڵ یان ژمارەی مۆبایل و وشەی نهێنی پێویستە" },
+    en: { phone: "Email or phone number", required: "Email or phone number and password are required" },
+    ar: { phone: "البريد الإلكتروني أو رقم الهاتف", required: "البريد الإلكتروني أو رقم الهاتف وكلمة المرور مطلوبان" },
+  }[_lang] || { phone: "ئیمەیڵ یان ژمارەی مۆبایل", required: "ئیمەیڵ یان ژمارەی مۆبایل و وشەی نهێنی پێویستە" };
   const [id, setId] = useState("");
   const [pw, setPw] = useState("");
   const [show, setShow] = useState(false);
@@ -3907,7 +3907,7 @@ function Login() {
           <div>
             <Lbl>{loginCopy.phone}</Lbl>
             <input dir="ltr" type="text" autoComplete="username" value={id} onChange={(e) => setId(e.target.value)}
-              inputMode="tel" placeholder="0770 123 4567" onKeyDown={(e) => e.key === "Enter" && go()}
+              inputMode="email" placeholder="email@example.com یان 0770 123 4567" onKeyDown={(e) => e.key === "Enter" && go()}
               className="w-full px-4 py-3.5 text-[15px] outline-none"
               style={{ ...fieldSty, fontFamily: "'IBM Plex Mono', monospace" }}
               onFocus={onFoc} onBlur={onBlr} />
