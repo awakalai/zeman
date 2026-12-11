@@ -4,12 +4,12 @@ import { readFileSync } from "node:fs";
 
 const read = (relative) => readFileSync(new URL(`../${relative}`, import.meta.url), "utf8");
 
-test("the application uses the chosen phone and password login without an MFA gate", () => {
+test("the application accepts email or phone with password without an MFA gate", () => {
   const app = read("src/App.jsx");
   assert.match(app, /<Lbl>\{loginCopy\.phone\}<\/Lbl>/);
   assert.match(app, /en: \{ phone: "Phone number"/);
   assert.match(app, /ar: \{ phone: "رقم الهاتف"/);
-  assert.match(app, /inputMode="tel"/);
+  assert.match(app, /inputMode="email"/);
   assert.doesNotMatch(app, /function MfaGate|auth\.mfa\.|accessState === "mfa"/);
 });
 
