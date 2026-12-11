@@ -26,7 +26,7 @@ jobs:
   # Unit tests and the production build. Everything else is gated behind these two.
   build-and-test:
     name: tests and build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +55,7 @@ jobs:
   # The static contracts. Cheap, and each one names its own failure.
   contracts:
     name: ${{ matrix.check }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 8
     strategy:
@@ -85,7 +85,7 @@ jobs:
   # unmistakable failure instead of being buried in a build log.
   security:
     name: dependency and source security
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 10
     steps:
@@ -105,7 +105,7 @@ jobs:
   # provisions its own cluster, so no service container is declared here.
   accounting:
     name: accounting database contracts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -128,7 +128,7 @@ jobs:
   # gates prove that pieces work; this one proves a day's business can be completed.
   flows:
     name: business flows
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -151,7 +151,7 @@ jobs:
   # never be true of a receipt in a system that moves other people's money.
   receipts:
     name: a receipt cannot be lost
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -174,7 +174,7 @@ jobs:
   # tenant policy. This one connects as `authenticated` and as `sarraf_definer`.
   isolation:
     name: tenant isolation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -195,7 +195,7 @@ jobs:
   # Each role driven through the shipped interface in a real browser.
   roles:
     name: per-role browser boundaries
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -222,7 +222,7 @@ jobs:
   # admin-guarded function took every section after it down with it under ON_ERROR_STOP.
   inspect:
     name: the inspection itself runs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -242,7 +242,7 @@ jobs:
 
   bundle:
     name: the bundle that ships
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -268,7 +268,7 @@ jobs:
   # the browser form every call itself.
   journey:
     name: the receipt's journey
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 25
     steps:
@@ -293,7 +293,7 @@ jobs:
   # fails here instead of in somebody's second year of business.
   scale:
     name: the app at scale
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build-and-test
     timeout-minutes: 20
     steps:
@@ -315,7 +315,7 @@ jobs:
   # editing the protection rule. It fails if ANY of the above failed or was skipped.
   verified:
     name: verified
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [build-and-test, contracts, security, accounting, flows, receipts, isolation, roles, bundle, journey, scale, inspect]
     if: always()
     # This job reads nothing but needs.*.result, so it checks nothing out — and then the
