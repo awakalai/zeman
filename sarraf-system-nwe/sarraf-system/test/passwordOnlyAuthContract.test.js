@@ -7,8 +7,8 @@ const read = (relative) => readFileSync(new URL(`../${relative}`, import.meta.ur
 test("the application accepts email or phone with password without an MFA gate", () => {
   const app = read("src/App.jsx");
   assert.match(app, /<Lbl>\{loginCopy\.phone\}<\/Lbl>/);
-  assert.match(app, /en: \{ phone: "Phone number"/);
-  assert.match(app, /ar: \{ phone: "رقم الهاتف"/);
+  assert.match(app, /en: \{ phone: "Email or phone number"/);
+  assert.match(app, /ar: \{ phone: "البريد الإلكتروني أو رقم الهاتف"/);
   assert.match(app, /inputMode="email"/);
   assert.doesNotMatch(app, /function MfaGate|auth\.mfa\.|accessState === "mfa"/);
 });
